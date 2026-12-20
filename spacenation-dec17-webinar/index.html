@@ -63,30 +63,23 @@ nav a:hover{color:var(--red);border-color:var(--red)}
   </nav>
 </header>
 
-<!-- recap-compact-strip v6: side-by-side video strip, player ~440px on desktop -->
+<!-- recap-compact-strip v7: side-by-side video strip (~440px player on desktop) with original editorial spacing restored -->
 <style>
-.recap{padding:0;border-top:2px solid var(--ink)}
-.recap-strip{display:grid;grid-template-columns:minmax(0,1fr) 440px;grid-template-areas:"copy player" "links player";column-gap:32px;row-gap:14px;align-content:center;align-items:end;background:var(--white);border:1px solid var(--rule);border-radius:10px;padding:18px 22px}
+.recap{padding:32px 0 8px;border-top:2px solid var(--ink)}
+.recap-strip{display:grid;grid-template-columns:minmax(0,1fr) 440px;grid-template-areas:"copy player" "links player";column-gap:32px;row-gap:20px;align-content:center;background:var(--white);border:1px solid var(--rule);border-radius:10px;padding:28px 32px}
 .recap-copy{grid-area:copy;align-self:end}
-.recap h2{font-size:22px;line-height:1.2;font-weight:600;margin:6px 0 6px}
-.recap p.lede{color:var(--muted);margin:0;font-size:15px;line-height:1.45}
+.recap h2{font-size:clamp(22px,2.6vw,28px);line-height:1.2;font-weight:600;margin:10px 0 12px}
+.recap p.lede{color:var(--muted);margin:0;font-size:16px;line-height:1.5;max-width:40ch}
 .recap-player{grid-area:player;align-self:center;position:relative;width:440px;max-width:100%;aspect-ratio:16/9;background:var(--ink);border:1px solid var(--ink);border-radius:8px;overflow:hidden}
 .recap-player video{display:block;width:100%;height:100%;object-fit:contain;background:var(--ink)}
 .recap-links{grid-area:links;align-self:start;display:flex;gap:20px;flex-wrap:wrap;margin:0}
 .recap-links a{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px}
 .recap-links a:hover{color:var(--red);border-color:var(--red)}
-/* Tightened vertical rhythm above the fold so the Overview KPI cards show with the compact strip on desktop. */
-@media (min-width:769px){
-  header h1{margin:20px 0 12px}
-  #overview{padding-top:6px}
-  #overview h2{margin:8px 0 8px}
-  #overview p.lede{margin-bottom:12px}
-}
 @media (max-width:768px){
-  .recap{padding:16px 0}
-  .recap-strip{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "player" "links";row-gap:12px;padding:16px}
+  .recap{padding:28px 0 8px}
+  .recap-strip{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "player" "links";row-gap:18px;padding:22px 20px}
   .recap-player{width:100%}
-  .recap h2{font-size:20px}
+  .recap h2{font-size:22px}
 }
 </style>
 <section id="recap" class="recap"><div class="wrap">

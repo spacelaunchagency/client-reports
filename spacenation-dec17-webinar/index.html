@@ -63,30 +63,49 @@ nav a:hover{color:var(--red);border-color:var(--red)}
   </nav>
 </header>
 
+<!-- recap-compact-strip v6: side-by-side video strip, player ~440px on desktop -->
 <style>
-.recap{padding:48px 0 56px;border-top:2px solid var(--ink)}
-.recap h2{font-size:clamp(22px,3.2vw,30px);line-height:1.2;font-weight:600;margin:10px 0 12px}
-.recap p.lede{max-width:65ch;color:var(--muted);margin:0 0 24px}
-.recap-player{position:relative;width:100%;max-width:100%;aspect-ratio:16/9;background:var(--ink);border:1px solid var(--ink);overflow:hidden}
+.recap{padding:0;border-top:2px solid var(--ink)}
+.recap-strip{display:grid;grid-template-columns:minmax(0,1fr) 440px;grid-template-areas:"copy player" "links player";column-gap:32px;row-gap:14px;align-content:center;align-items:end;background:var(--white);border:1px solid var(--rule);border-radius:10px;padding:18px 22px}
+.recap-copy{grid-area:copy;align-self:end}
+.recap h2{font-size:22px;line-height:1.2;font-weight:600;margin:6px 0 6px}
+.recap p.lede{color:var(--muted);margin:0;font-size:15px;line-height:1.45}
+.recap-player{grid-area:player;align-self:center;position:relative;width:440px;max-width:100%;aspect-ratio:16/9;background:var(--ink);border:1px solid var(--ink);border-radius:8px;overflow:hidden}
 .recap-player video{display:block;width:100%;height:100%;object-fit:contain;background:var(--ink)}
-.recap-links{display:flex;gap:20px;flex-wrap:wrap;margin:14px 0 0}
+.recap-links{grid-area:links;align-self:start;display:flex;gap:20px;flex-wrap:wrap;margin:0}
 .recap-links a{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px}
 .recap-links a:hover{color:var(--red);border-color:var(--red)}
-@media (max-width:560px){.recap{padding:36px 0 44px}}
+/* Tightened vertical rhythm above the fold so the Overview KPI cards show with the compact strip on desktop. */
+@media (min-width:769px){
+  header h1{margin:20px 0 12px}
+  #overview{padding-top:6px}
+  #overview h2{margin:8px 0 8px}
+  #overview p.lede{margin-bottom:12px}
+}
+@media (max-width:768px){
+  .recap{padding:16px 0}
+  .recap-strip{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "player" "links";row-gap:12px;padding:16px}
+  .recap-player{width:100%}
+  .recap h2{font-size:20px}
+}
 </style>
 <section id="recap" class="recap"><div class="wrap">
-  <span class="label">2:30 Campaign Walkthrough</span>
-  <h2>Watch the Dec 17 Webinar Recap</h2>
-  <p class="lede">A quick 2.5-minute walkthrough of the campaign results, ad performance, and next steps before you dive into the numbers below.</p>
-  <div class="recap-player">
-    <video controls playsinline preload="metadata" poster="recap-v4-poster.jpg" width="1920" height="1080" aria-label="Space Nation Dec 17 webinar recap video">
-      <source src="recap-v4.mp4" type="video/mp4">
-      Your browser does not support embedded video. <a href="recap-v4.mp4">Open the video directly</a>.
-    </video>
-  </div>
-  <div class="recap-links">
-    <a href="recap-v4.mp4" target="_blank" rel="noopener">Open video directly</a>
-    <a href="recap-v4.mp4" download="spacenation-dec17-webinar-recap.mp4">Download MP4</a>
+  <div class="recap-strip">
+    <div class="recap-copy">
+      <span class="label">2:30 Campaign Walkthrough</span>
+      <h2>Watch the Dec 17 Webinar Recap</h2>
+      <p class="lede">Campaign results, ad performance, and next steps in 2.5 minutes.</p>
+    </div>
+    <div class="recap-player">
+      <video controls playsinline preload="metadata" poster="recap-v4-poster.jpg" width="1920" height="1080" aria-label="Space Nation Dec 17 webinar recap video">
+        <source src="recap-v4.mp4" type="video/mp4">
+        Your browser does not support embedded video. <a href="recap-v4.mp4">Open the video directly</a>.
+      </video>
+    </div>
+    <div class="recap-links">
+      <a href="recap-v4.mp4" target="_blank" rel="noopener">Open video directly</a>
+      <a href="recap-v4.mp4" download="spacenation-dec17-webinar-recap.mp4">Download MP4</a>
+    </div>
   </div>
 </div></section>
 
